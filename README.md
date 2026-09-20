@@ -374,11 +374,11 @@ OSS を活用できる可能性も検証しました。
 
 検証結果は `Application/oss_porting` にまとめています。
 
-  対象      結果       対応
-  --------- ---------- --------------------------------------------
-  MPU6886   動作確認   OSS ドライバを無修正で利用
-  QMP6988   動作確認   `reset()` 呼び出しを無効化
-  SHT3x     Timeout    ビルド・実行まで確認。実測値取得には至らず
+  対象|結果|対応
+  ----|----|-------------------
+  MPU6886|動作確認|OSS ドライバを無修正で利用
+  QMP6988|動作確認|`reset()` 呼び出しを無効化
+  SHT3x|Timeout|ビルド・実行まで確認。実測値取得には至らず
 
 -   MPU6886 は OSS ドライバを無修正で利用できました。
 
@@ -473,11 +473,15 @@ T-Sketch の目的は、Arduino を T-Kernel
 という小さな成功体験を積み重ねながら、 組込みシステム、リアルタイム
 OS、AI へ自然に進める入口を作ることを目指しています。
 
-**From Sketch to Real-Time Systems.**
+<div align="center" style="text-align: center; font-size: 28px; font-weight: bold;">
+From Sketch to Real-Time Systems.
+</div> 
 
-------------------------------------------------------------------------
+## 12. 参考ドキュメント
+- プログラム計画書  - TRONプログラミングコンテスト2026エントリ時に提出したプログラム計画書
+- T-Sketch紹介資料 - TRONプログラミングコンテスト2026応募時に提出したT-Sketch紹介資料
 
-## 12. TRON Programming Contest 2026
+## 13. TRON Programming Contest 2026
 
 T-Sketch は TRON Programming Contest 2026
 への応募作品として開発しています。
