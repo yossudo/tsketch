@@ -19,10 +19,10 @@ Release/
 *.log
 
 # IDE / ワークスペース関連 (e² studio / Eclipse系)
-.settings/
+###.settings/
 .metadata/
-.project
-.cproject
+###.project
+###.cproject
 
 # 自動生成される FSP 設定出力
 src/hal_data.c
