@@ -478,7 +478,7 @@ From Sketch to Real-Time Systems.
 </div> 
 
 ## 12. 参考ドキュメント
-- プログラム計画書  - TRONプログラミングコンテスト2026エントリ時に提出したプログラム計画書
+- [T-Sketchプログラム計画書](doc/01_program_plan/20260314TRONプロコン2026プログラム計画書.pdf) - TRONプログラミングコンテスト2026エントリ時に提出したプログラム計画書
 - T-Sketch紹介資料 - TRONプログラミングコンテスト2026応募時に提出したT-Sketch紹介資料
 
 ## 13. TRON Programming Contest 2026
