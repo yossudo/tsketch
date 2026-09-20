@@ -55,14 +55,101 @@ GROVE シールドを装着してセンサを接続しています。
 
 使用した主なセンサは次のとおりです。
 
--   M5Stack ENV III
+-   M5Stack用温湿度気圧センサユニット ENV III
     -   SHT30 : 温湿度
     -   QMP6988 : 気圧
--   MPU6886 : 3軸加速度
+-   M5Stack用6軸IMUユニット
+    -    MPU6886 : 3軸加速度
+
+また、GROVE シールドは以下を使用しました。
+
+- SeeedStudio Grove-ベースシールドV2
+
+これらは低価格かつ入手しやすい、さらにはんだ付け不要でセンサを追加できるため、教育用に適した部材です。
+
+<img src="tsketch_overview.png" width="50%">
 
 ------------------------------------------------------------------------
 
-## 3. T-Sketch の基本
+## 3. GitHub からの導入と動作確認
+
+本リポジトリは、GitHub から新規に clone した環境を e² studio に Import
+し、 ビルド、GDB/J-Link による実機デバッグまで再現確認しています。
+
+### 3.1 リポジトリの clone
+
+Git リポジトリは、e² studio の workspace とは別のディレクトリへ clone
+することを推奨します。
+
+``` text
+例:
+
+C:\work\tsketch\                 ← Git clone したプロジェクト
+C:\Users\...\workspace_fsp640\   ← e² studio workspace
+```
+
+Eclipse / e² studio では、workspace
+側にもプロジェクト情報が保持されます。 同じプロジェクトのコピーを
+workspace
+内に複数置いたり、同じプロジェクト名を持つコピーを混在させたりすると、
+ビルドやデバッグ設定が正しく認識されない場合があります。
+
+バックアップにはディレクトリコピーではなく、Git の commit / branch / tag
+の利用を推奨します。
+
+### 3.2 e² studio への Import
+
+clone 後、e² studio から次の手順でプロジェクトを Import します。
+
+``` text
+File
+  → Import...
+    → General
+      → Existing Projects into Workspace
+```
+
+clone した `tsketch` ディレクトリを指定して Import してください。
+
+Git 管理しているディレクトリをそのまま使用する場合は、
+`Copy projects into workspace` を OFF にします。
+
+T-Sketch の e² studio プロジェクト設定には、`.project`、`.cproject`、
+`.settings/`
+などが含まれています。これらもプロジェクトの再現に必要なため、
+リポジトリで管理しています。
+
+### 3.3 最初の動作確認
+
+clone 直後の `Application/user_sketch.cpp` には Blink を設定しています。
+
+まずはプロジェクトを Build し、GDB/J-Link で実機デバッグを開始して、
+FPB-RA4E1 の LED が点滅することを確認してください。
+
+``` cpp
+#include "ts/ts.h"
+
+void setup()
+{
+    pinMode(LED_BUILTIN, OUTPUT);
+}
+
+void loop()
+{
+    digitalWrite(LED_BUILTIN, HIGH);
+    delay(500);
+
+    digitalWrite(LED_BUILTIN, LOW);
+    delay(500);
+}
+```
+
+Blink が動作すれば、T-Sketch
+の基本的なビルド・書き込み・実行環境の確認は完了です。
+その後、`Application/examples` の各サンプルへ進んでください。
+
+------------------------------------------------------------------------
+
+## 4. T-Sketch の基本
 
 ユーザープログラムは Arduino と同様に `setup()` / `loop()`
 から始められます。
@@ -101,9 +188,13 @@ T-Kernel の機能へ進むためのフレームワークです。
 
 ------------------------------------------------------------------------
 
-## 4. サンプル教材
+## 5. サンプル教材
 
 サンプルは `Application/examples` にまとめています。
+
+リポジトリ取得直後は `01_basic/Blink` 相当を
+`Application/user_sketch.cpp` に設定しています。 まず Blink
+で開発環境を確認し、その後、学習目的に応じて各サンプルを試してください。
 
 ``` text
 examples/
@@ -156,8 +247,7 @@ MPU6886 では3軸加速度を取得し、 SEGGER RTT と Serial Studio
 $ACC,-0.0890,-0.5550,0.9050
 ```
 
-![MPU6886 3-axis acceleration visualized with Serial
-Studio](Application/examples/03_sensor/mpu6886/serial-studio_graph_sample.png)
+<img src="Application/examples/03_sensor/mpu6886/serial-studio_graph_sample.png" width="50%">
 
 ### 04_realtime --- HelloRealtime
 
@@ -207,7 +297,7 @@ $COMFORT,27.85,69.10,0
 
 ------------------------------------------------------------------------
 
-## 5. SEGGER RTT
+## 6. SEGGER RTT
 
 ログ出力には SEGGER RTT を利用しています。
 
@@ -232,7 +322,7 @@ SEGGER RTT Viewer では、固定値ではなく、
 
 ------------------------------------------------------------------------
 
-## 6. Serial Studio によるリアルタイム可視化
+## 7. Serial Studio によるリアルタイム可視化
 
 MPU6886 サンプルでは、SEGGER RTT のデータを PC 側から TCP で取得し、
 Serial Studio の Quick Plot で3軸加速度を可視化できます。
@@ -272,31 +362,32 @@ $ACC,x,y,z
 の形式で出力します。
 
 Serial Studio の Quick Plot は、設定を作り込まずにセンサ値の変化を
-視覚的に確認する教材として利用しています。(Arduino IDEのシリアルプロッタ機能相当)
+視覚的に確認する教材として利用しています。(Arduino
+IDEのシリアルプロッタ機能相当)
 
 ------------------------------------------------------------------------
 
-## 7. Arduino OSS の活用
+## 8. Arduino OSS の活用
 
 T-Sketch では Arduino に近い API を用意することで、 既存の Arduino 向け
 OSS を活用できる可能性も検証しました。
 
 検証結果は `Application/oss_porting` にまとめています。
 
-対象|結果|対応
----------|----------|--------------------------------------------
-MPU6886  |動作確認|OSS ドライバを無修正で利用
-QMP6988  |動作確認|`reset()` 呼び出しを無効化
-SHT3x    |Timeout|ビルド・実行まで確認。実測値取得には至らず
+  対象      結果       対応
+  --------- ---------- --------------------------------------------
+  MPU6886   動作確認   OSS ドライバを無修正で利用
+  QMP6988   動作確認   `reset()` 呼び出しを無効化
+  SHT3x     Timeout    ビルド・実行まで確認。実測値取得には至らず
 
-- MPU6886 は OSS ドライバを無修正で利用できました。
+-   MPU6886 は OSS ドライバを無修正で利用できました。
 
-- QMP6988 は初期化時の `reset()` 呼び出しを無効化する小変更で、
-温度・気圧・高度を取得できました。
+-   QMP6988 は初期化時の `reset()` 呼び出しを無効化する小変更で、
+    温度・気圧・高度を取得できました。
 
-- SHT3x はビルド・実行まで到達しましたが、 測定データ受信時に Timeout
-となりました。 同じ SHT30 実機は T-Sketch のシンプルな SHT30
-サンプルでは正常に動作しています。
+-   SHT3x はビルド・実行まで到達しましたが、 測定データ受信時に Timeout
+    となりました。 同じ SHT30 実機は T-Sketch のシンプルな SHT30
+    サンプルでは正常に動作しています。
 
 成功例だけでなく、既存 OSS がそのまま利用できる場合と、
 プラットフォーム差を吸収する必要がある場合の両方を検証例として残しています。
@@ -306,7 +397,7 @@ SHT3x    |Timeout|ビルド・実行まで確認。実測値取得には至ら�
 
 ------------------------------------------------------------------------
 
-## 8. I2C 使用時の注意
+## 9. I2C 使用時の注意
 
 複数のセンササンプルや OSS ドライバを続けて試したあと、 I2C Scanner
 でデバイスを検出できなくなる場合がありました。
@@ -324,7 +415,7 @@ scan done. found=0
 
 ------------------------------------------------------------------------
 
-## 9. ソース構成
+## 10. ソース構成
 
 主要部分は次のように構成しています。
 
@@ -362,7 +453,7 @@ Application/
 
 ------------------------------------------------------------------------
 
-## 10. T-Sketch が目指すもの
+## 11. T-Sketch が目指すもの
 
 T-Sketch の目的は、Arduino を T-Kernel
 上にそのまま再現することではありません。
@@ -386,7 +477,7 @@ OS、AI へ自然に進める入口を作ることを目指しています。
 
 ------------------------------------------------------------------------
 
-## 11. TRON Programming Contest 2026
+## 12. TRON Programming Contest 2026
 
 T-Sketch は TRON Programming Contest 2026
 への応募作品として開発しています。

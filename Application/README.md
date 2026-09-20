@@ -17,6 +17,23 @@ Application/
 
 正式な教材は`examples/`に置き、使用するサンプルを`Application/user_sketch.cpp`としてビルドします。
 
+リポジトリ取得直後の`user_sketch.cpp`には、最初の動作確認用としてBlinkサンプルを設定しています。
+まずBlinkをビルド・実機デバッグしてLED点滅を確認し、その後`examples/`の各教材へ進んでください。
+
+各サンプルを試す場合は、対象サンプルのソースを`Application/user_sketch.cpp`として使用します。
+サンプルごとの目的や必要な接続、出力例は各ディレクトリのREADMEを参照してください。
+
+## e² studioでの利用
+
+GitHubからcloneしたプロジェクトは、e²
+studioのworkspaceとは別のディレクトリに置き、
+`File → Import... → General → Existing Projects into Workspace`からImportして使用します。
+
+Eclipse / e² studioはworkspace側にもプロジェクト情報を保持するため、
+同一workspace内に同じプロジェクト名を持つコピーを複数置く運用は避けてください。
+
+詳細な導入手順はリポジトリTOPのREADMEを参照してください。
+
 ## SEGGER RTT
 
 RTT Control
@@ -39,12 +56,12 @@ MPU6886 → I2C → T-Sketch → SEGGER RTT
 
 出力形式は`$ACC,x,y,z`です。
 
-なお、Serial-Studioは以下からダウンロードできます。
+Serial Studioは公式サイトから入手できます。
 
 https://serial-studio.com/
 
-ただし、試用版のため一定期間(14日間)は無償ですが、それを超えると有償となります。また、githubで公開されているソースコード(GPLv3版)から自分でビルドするなら無償です。
-
+配布バイナリのライセンス・試用条件は公式サイトで確認してください。
+また、GPLv3で公開されているソースコードから自分でビルドして利用する方法もあります。
 
 ## I2Cが応答しない場合
 
