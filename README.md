@@ -481,11 +481,11 @@ From Sketch to Real-Time Systems.
 - [T-Sketchプログラム計画書](doc/01_program_plan/20260314TRONプロコン2026プログラム計画書.pdf) - TRONプログラミングコンテスト2026エントリ時に提出したプログラム計画書
 - [T-Sketch紹介資料](doc/02_Program_Overview/T-Sketch紹介.pdf) - TRONプログラミングコンテスト2026応募時に提出したT-Sketch紹介資料
 
-## 13. TRON Programming Contest 2026
+## 13. TRONプログラミングコンテスト2026 入賞をいただきました！
+- [TRONプログラミングコンテスト2026・結果発表](https://www.tron.org/ja/programming_contest-2026/programming_contest_2026_awards/) - 2026 TRON Symposium-TRONSHOW- @渋谷パルコDGビル18Fカンファレンスホール「Dragon Gate」にて表彰式に参加！(2026/12/10)
+  
+  ![集合写真](https://www.tron.org/ja/wp-content/uploads/sites/2/2026/12/tpc-500x141.png)
 
-T-Sketch は TRON Programming Contest 2026
-への応募作品として開発しています。
-
-コンテスト提出時点では、FPB-RA4E1 と実センサを使ったサンプルの動作確認、
-リアルタイム処理、AI 推論、Arduino OSS 活用、SEGGER RTT を利用した PC
-可視化までを実装・検証しています。
+- [TRONプログラミングコンテスト2026表彰式発表向け資料](doc/03_Finalist_Pitch/20261128TRONプログラミングコンテスト2026発表資料.pdf) - 表彰式でのピッチ資料
+- [TRONプログラミングコンテスト2026表彰式発表向け資料(english)](doc/03_Finalist_Pitch/20261128T-Sketch_TRON2026_EN.pdf) - Pitch for the Award Ceremony
+- [TRONプログラミングコンテスト2026表彰作品一覧冊子向け資料](doc/03_Finalist_Pitch/20261128表彰作品一覧冊子用原稿_須藤.docx) - 表彰作品一覧冊子向け原稿
